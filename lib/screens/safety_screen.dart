@@ -81,7 +81,7 @@ class SafetyScreen extends StatelessWidget {
                       _Tip(
                         Icons.password,
                         'Never share passwords, PINs or OTP codes',
-                        'No genuine helper needs them. Change them if you shared by mistake.',
+                        'No genuine associate needs them. Change them if you shared by mistake.',
                       ),
                       _Tip(
                         Icons.payments_outlined,

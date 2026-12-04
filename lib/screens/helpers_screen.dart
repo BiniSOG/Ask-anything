@@ -51,7 +51,7 @@ class _HelpersScreenState extends State<HelpersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Find a helper'),
+        title: const Text('Our associates & professionals'),
         actions: [
           PopupMenuButton<_Sort>(
             tooltip: 'Sort',
@@ -125,9 +125,9 @@ class _HelpersScreenState extends State<HelpersScreen> {
             child: helpers.isEmpty
                 ? const EmptyState(
                     icon: Icons.person_search_outlined,
-                    title: 'No helpers match',
+                    title: 'No associates match',
                     message:
-                        'Try removing a filter, or post a request and let helpers come to you.',
+                        'Try removing a filter, or post a request and let associates come to you.',
                   )
                 : _HelperGrid(helpers: helpers),
           ),

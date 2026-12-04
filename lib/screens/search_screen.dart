@@ -77,7 +77,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           if (helpers.isNotEmpty) ...[
-            const MaxWidth(child: SectionHeader('Helpers')),
+            const MaxWidth(child: SectionHeader('Associates')),
             for (final h in helpers)
               MaxWidth(
                 child: Padding(

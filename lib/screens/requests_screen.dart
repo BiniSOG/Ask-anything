@@ -33,7 +33,7 @@ class RequestsScreen extends StatelessWidget {
               empty: EmptyState(
                 icon: Icons.assignment_outlined,
                 title: 'No active requests',
-                message: 'Ask a question or request a service – helpers respond fast.',
+                message: 'Ask a question or request a service – associates respond fast.',
                 action: FilledButton.icon(
                   onPressed: () =>
                       Navigator.of(context)
@@ -110,7 +110,7 @@ class _RequestList extends StatelessWidget {
                                   visualDensity: VisualDensity.compact,
                                   label: Text(
                                     r.offers.isEmpty
-                                        ? 'Finding helpers…'
+                                        ? 'Finding associates…'
                                         : '${r.offers.length} offers',
                                   ),
                                 ),

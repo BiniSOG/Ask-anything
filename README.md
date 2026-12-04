@@ -1,8 +1,13 @@
 # Ask Anything
 
 A Flutter app for **Android, iOS and web** where adults can ask for help with anything:
-advice, tech support, emotional support, office tasks, and **government errands that a
-verified helper does on their behalf**.
+advice, tech support, emotional support, office tasks, and **government errands done on
+their behalf**.
+
+**Who provides help:** only Ask Anything's own associates and approved professionals. Users
+can't sign themselves up as providers. They can only apply to join the team, and your team
+reviews each application outside the app. (Internally the code still calls providers
+`Helper`.)
 
 ## Features
 
@@ -10,14 +15,14 @@ verified helper does on their behalf**.
 |---|---|
 | **16 help categories** | Life advice · Tech support · Emotional support · Office tasks · Government errands · Legal guidance · Money & finance · Health navigation · Errands & delivery · Home & repairs · Learning & tutoring · Translation & writing · Travel & visa · Business help · Elderly & family care · Anything else. Each has its own subcategories. |
 | **Ask flow** | Category and subcategory, title and details, attachments, help mode (chat / voice / video / in person), location for errands, preferred date, urgency, budget, **anonymous asking**, and an authorization notice for government-office errands. |
-| **Offers and matching** | Helpers send offers with a price and ETA. You compare and accept one, or send a request straight to a helper from their profile. |
+| **Offers and matching** | Associates send offers with a price and ETA. You compare and accept one, or send a request straight to an associate from their profile. |
 | **Request tracking** | Posted → Matched → In progress → Done progress bar, cancel (with refund), report a problem, mark done to release payment, then rate and review. |
 | **Chat** | Per-request chat with safety notices, plus call and video-call entry points. |
-| **Helpers directory** | Search, filters (online now, licensed pros, saved, category), sorting, and trust badges (ID verified, background checked, licensed). Profiles show stats, skills, languages and reviews. |
-| **Community Q&A** | Free public questions with upvotes, answers and verified-helper answers. You can post anonymously. |
+| **Our team directory** | Search, filters (online now, licensed pros, saved, category), sorting, and badges ("Ask Anything associate", "Approved professional", background checked). Profiles show stats, skills, languages and reviews. |
+| **Community Q&A** | Anyone can ask a public question for free (optionally anonymously) and upvote. **Only associates answer**. Each question has an "Ask privately" button that turns it into a request. |
 | **Wallet and escrow** | Balance, top-up (card / mobile money / bank), payments held in escrow until the job is done, refunds, and transaction history. |
 | **Safety centre** | Emergency and crisis contacts, safe-use tips, and crisis banners on sensitive categories. |
-| **Account** | Onboarding with an 18+ check, sign up / sign in / guest mode, edit profile, **become a helper**, notifications. |
+| **Account** | Onboarding with an 18+ check, sign up / sign in / guest mode, edit profile, **apply to join the team** (the application is reviewed; it gives no access), notifications. |
 | **Accessibility** | Light / dark / system theme, adjustable text size, a language setting, and a responsive layout (bottom navigation on phones, navigation rail on tablets and desktop web). |
 | **Persistence** | Your profile, requests, chats, wallet and settings are saved on the device (`shared_preferences`). |
 
@@ -40,6 +45,14 @@ flutter build appbundle --release  # Google Play
 flutter build ipa --release        # iOS (on macOS, with Xcode)
 flutter build web --release        # output in build/web
 ```
+
+## Test APK (Android)
+
+`flutter build apk --release` creates `build/app/outputs/flutter-apk/app-release.apk`.
+Without a signing setup it's signed with the debug key. That's fine for installing on test
+phones, but Google Play won't accept it. For Play Store upload, create an upload keystore
+and set `signingConfigs` in `android/app/build.gradle.kts`. Requires Android 7.0 (API 24)
+or newer.
 
 ## Project structure
 
@@ -78,6 +91,7 @@ The app runs fully offline on demo data, so you can try every flow right away. B
    `flutter_localizations` and ARB files to translate it (Amharic, Afaan Oromo, Tigrinya, …).
 8. **Legal and safety.** Have a lawyer write the real Terms and Privacy Policy (the current
    text is placeholder), check the emergency numbers for each country you launch in, and set up
-   helper vetting (ID, background checks, professional licences).
+   an internal process (or admin app) for vetting and onboarding associates and approved
+   professionals: ID, background checks and professional licences.
 9. **Branding.** Replace the default Flutter launcher icons and splash screens (for example with
    `flutter_launcher_icons`), and change the bundle ID `com.askanything.ask_anything` if needed.

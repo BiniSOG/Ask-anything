@@ -21,7 +21,7 @@ class HelperProfileScreen extends StatelessWidget {
       appBar: AppBar(
         actions: [
           IconButton(
-            tooltip: fav ? 'Remove from saved' : 'Save helper',
+            tooltip: fav ? 'Remove from saved' : 'Save associate',
             onPressed: () => state.toggleFavourite(h.id),
             icon: Icon(
               fav ? Icons.favorite : Icons.favorite_border,

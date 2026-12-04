@@ -292,12 +292,6 @@ List<CommunityPost> buildSampleCommunity() {
           createdAt: now.subtract(const Duration(days: 3)),
           helpful: 14,
         ),
-        CommunityAnswer(
-          author: 'Lily',
-          text: 'I did this and regretted it after 6 months. Negotiate remote days!',
-          createdAt: now.subtract(const Duration(days: 2)),
-          helpful: 6,
-        ),
       ],
     ),
     CommunityPost(

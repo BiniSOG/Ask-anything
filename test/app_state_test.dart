@@ -92,4 +92,11 @@ void main() {
     expect(s.searchHelpers('wifi'), isEmpty);
     expect(s.searchHelpers('Networking'), isNotEmpty);
   });
+
+  test('applying to join only files an application for review', () async {
+    final s = await _state();
+    s.applyToJoin(['tech'], 'IT technician, 5 years');
+    expect(s.user!.appliedToJoin, isTrue);
+    expect(s.notifications.first.title, 'Application received');
+  });
 }

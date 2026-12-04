@@ -75,7 +75,7 @@ class CategoryScreen extends StatelessWidget {
                     leading: Icon(Icons.directions_walk, color: Colors.blue),
                     title: Text('Done in person, on your behalf'),
                     subtitle: Text(
-                      'Background-checked helpers. You get photo updates and receipts, '
+                      'Done by our background-checked associates. You get photo updates and receipts, '
                       'and sign a limited authorization letter where an office requires it.',
                     ),
                   ),
@@ -96,7 +96,7 @@ class CategoryScreen extends StatelessWidget {
               ),
             ),
           ),
-          MaxWidth(child: SectionHeader('Top helpers (${helpers.length})')),
+          MaxWidth(child: SectionHeader('Top associates (${helpers.length})')),
           if (helpers.isEmpty)
             const MaxWidth(
               child: Padding(

@@ -8,13 +8,13 @@ class HelpCenterScreen extends StatelessWidget {
   static const _faq = [
     (
       'How does Ask Anything work?',
-      'Post what you need, receive offers from verified helpers, accept one, chat, and '
+      'Post what you need, receive offers from verified associates, accept one, chat, and '
           'release payment when the job is done. For quick questions, use the free Community.',
     ),
     (
       'Can someone really go to a government office for me?',
-      'Yes. Errand helpers can queue, submit, collect and follow up on documents. Some offices '
-          'require you to appear in person or sign an authorization letter – your helper will '
+      'Yes. Errand associates can queue, submit, collect and follow up on documents. Some offices '
+          'require you to appear in person or sign an authorization letter – your associate will '
           'tell you exactly what is needed before starting.',
     ),
     (
@@ -24,16 +24,16 @@ class HelpCenterScreen extends StatelessWidget {
     ),
     (
       'How do payments work?',
-      'When you accept an offer, the amount is held in escrow. It is released to the helper '
+      'When you accept an offer, the amount is held in escrow. It is released to the associate '
           'only when you mark the job complete. Cancelled jobs are refunded to your wallet.',
     ),
     (
       'Can I ask anonymously?',
-      'Yes. Toggle "Ask anonymously" when posting – your name is hidden until you accept a helper.',
+      'Yes. Toggle "Ask anonymously" when posting – your name is hidden until you accept an offer.',
     ),
     (
-      'How are helpers vetted?',
-      'All helpers verify their ID. In-person helpers are background checked, and '
+      'How are associates vetted?',
+      'All associates verify their ID. In-person associates are background checked, and '
           'professionals (lawyers, counsellors, nurses, accountants) verify their licences.',
     ),
     (
@@ -127,11 +127,11 @@ class TermsScreen extends StatelessWidget {
     ('Adults only', 'You must be 18 or older to use Ask Anything.'),
     (
       'Be respectful',
-      'No harassment, hate, or discrimination. Treat helpers and requesters with respect.',
+      'No harassment, hate, or discrimination. Treat associates and requesters with respect.',
     ),
     (
       'Lawful requests only',
-      'Requests must be legal. Helpers will not bribe officials, forge documents, '
+      'Requests must be legal. Associates will not bribe officials, forge documents, '
           'impersonate you where the law forbids it, or bypass official procedures.',
     ),
     (
@@ -156,10 +156,10 @@ class PrivacyScreen extends StatelessWidget {
       'What we store',
       'Your profile, requests, messages and payment history, used only to provide the service.',
     ),
-    ('Anonymous requests', 'Your identity is hidden from helpers until you accept an offer.'),
+    ('Anonymous requests', 'Your identity is hidden from associates until you accept an offer.'),
     (
       'Sensitive conversations',
-      'Emotional support and health conversations are private between you and your helper.',
+      'Emotional support and health conversations are private between you and your associate.',
     ),
     (
       'Your control',

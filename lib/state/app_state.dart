@@ -94,7 +94,7 @@ class AppState extends ChangeNotifier {
         AppNotification(
           id: 'n0',
           title: 'Welcome to Ask Anything',
-          body: 'Post your first request – verified helpers usually respond within minutes.',
+          body: 'Post your first request – verified associates usually respond within minutes.',
           date: DateTime.now(),
           icon: Icons.waving_hand_outlined,
         ),
@@ -143,16 +143,19 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
-  void becomeHelper(List<String> categoryIds, String bio) {
+  /// Help is provided only by Ask Anything associates and approved
+  /// professionals, so this submits an application for the team to review.
+  /// It does not let the user start providing help.
+  void applyToJoin(List<String> categoryIds, String bio) {
     if (user == null) return;
     user!
-      ..isHelper = true
+      ..appliedToJoin = true
       ..helperCategoryIds = categoryIds
       ..helperBio = bio;
     _notify(
-      'You are now a helper',
-      'We will review your profile and verify your ID within 24 hours.',
-      icon: Icons.verified_outlined,
+      'Application received',
+      'Our team will review your application and contact you about the next steps.',
+      icon: Icons.mark_email_read_outlined,
     );
     _changed();
   }
@@ -232,7 +235,7 @@ class AppState extends ChangeNotifier {
     final offers = await api.collectOffers(request);
     request.offers.addAll(offers);
     _notify(
-      '${offers.length} helpers offered to help',
+      '${offers.length} associates offered to help',
       '"${request.title}" – compare offers and pick the best fit.',
       icon: Icons.local_offer_outlined,
       requestId: request.id,
@@ -274,7 +277,7 @@ class AppState extends ChangeNotifier {
     );
     _notify(
       '${h.name} is on it',
-      'Your request "${request.title}" has a helper.',
+      'Your request "${request.title}" has an associate assigned.',
       icon: Icons.handshake_outlined,
       requestId: request.id,
     );
@@ -376,18 +379,6 @@ class AppState extends ChangeNotifier {
         question: question,
         details: details,
         createdAt: DateTime.now(),
-      ),
-    );
-    notifyListeners();
-  }
-
-  void answerCommunity(CommunityPost post, String text) {
-    post.answers.add(
-      CommunityAnswer(
-        author: user?.name ?? 'Me',
-        text: text,
-        createdAt: DateTime.now(),
-        byVerifiedHelper: user?.isHelper ?? false,
       ),
     );
     notifyListeners();

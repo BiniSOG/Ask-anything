@@ -228,7 +228,7 @@ class _AskScreenState extends State<AskScreen> {
                         hintText: _hintFor(c.id),
                       ),
                       validator: (v) => (v == null || v.trim().length < 10)
-                          ? 'A few more details help helpers give accurate offers'
+                          ? 'A few more details help associates give accurate offers'
                           : null,
                     ),
                     const SizedBox(height: 10),
@@ -273,7 +273,7 @@ class _AskScreenState extends State<AskScreen> {
                         ),
                         validator: (v) =>
                             _mode == HelpMode.inPerson && (v == null || v.trim().isEmpty)
-                            ? 'Where should the helper go?'
+                            ? 'Where should the associate go?'
                             : null,
                       ),
                     ],
@@ -322,7 +322,7 @@ class _AskScreenState extends State<AskScreen> {
                       value: _anonymous,
                       onChanged: (v) => setState(() => _anonymous = v),
                       title: const Text('Ask anonymously'),
-                      subtitle: const Text('Your name is hidden until you accept a helper'),
+                      subtitle: const Text('Your name is hidden until you accept an associate'),
                     ),
                     if (_categoryId == 'government' && _mode == HelpMode.inPerson)
                       Card(
@@ -333,7 +333,7 @@ class _AskScreenState extends State<AskScreen> {
                           title: const Text('Authorization'),
                           subtitle: const Text(
                             'Some offices require a signed authorization letter or power of '
-                            'attorney for someone to act for you. Your helper will tell you '
+                            'attorney for someone to act for you. Your associate will tell you '
                             'what is needed. You never hand over passwords or bank PINs.',
                           ),
                         ),
@@ -375,6 +375,6 @@ class _AskScreenState extends State<AskScreen> {
     'office' => 'What document, deadline, format you need…',
     'wellbeing' => 'Share as much or as little as you are comfortable with.',
     'legal' => 'What happened, where you are, any deadlines…',
-    _ => 'Tell helpers what you need and any important details.',
+    _ => 'Tell associates what you need and any important details.',
   };
 }

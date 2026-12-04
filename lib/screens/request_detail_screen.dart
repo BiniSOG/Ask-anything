@@ -150,7 +150,7 @@ class RequestDetailScreen extends StatelessWidget {
             ),
           ),
           if (helper != null) ...[
-            const MaxWidth(maxWidth: 720, child: SectionHeader('Your helper')),
+            const MaxWidth(maxWidth: 720, child: SectionHeader('Your associate')),
             MaxWidth(
               maxWidth: 720,
               child: Padding(
@@ -202,7 +202,7 @@ class RequestDetailScreen extends StatelessWidget {
             MaxWidth(
               maxWidth: 720,
               child: SectionHeader(
-                r.offers.isEmpty ? 'Finding helpers…' : 'Offers (${r.offers.length})',
+                r.offers.isEmpty ? 'Finding associates…' : 'Offers (${r.offers.length})',
               ),
             ),
             if (r.offers.isEmpty)
@@ -264,7 +264,7 @@ class RequestDetailScreen extends StatelessWidget {
               title: Text('Report a problem', style: TextStyle(fontWeight: FontWeight.w700)),
             ),
             for (final reason in const [
-              'Helper asked for payment outside the app',
+              'Associate asked for payment outside the app',
               'Inappropriate behaviour',
               'Asked for passwords or PINs',
               'Did not show up / no progress',

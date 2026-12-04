@@ -81,8 +81,8 @@ class WalletScreen extends StatelessWidget {
                     leading: Icon(Icons.verified_user_outlined),
                     title: Text('Protected payments'),
                     subtitle: Text(
-                      'Money is released to the helper only after you mark the job done. '
-                      'Cancelled jobs are refunded. Never pay helpers outside the app.',
+                      'Money is released to the associate only after you mark the job done. '
+                      'Cancelled jobs are refunded. Never pay associates outside the app.',
                     ),
                   ),
                 ),

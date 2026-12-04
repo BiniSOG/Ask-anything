@@ -108,8 +108,10 @@ class TrustBadges extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final badges = <(IconData, String, Color)>[
-      if (helper.verified) (Icons.verified, 'ID verified', Colors.blue),
-      if (helper.licensedProfessional) (Icons.workspace_premium, 'Licensed', Colors.purple),
+      if (helper.licensedProfessional)
+        (Icons.workspace_premium, 'Approved professional', Colors.purple)
+      else
+        (Icons.verified, 'Ask Anything associate', Colors.blue),
       if (helper.backgroundChecked) (Icons.shield_outlined, 'Background checked', Colors.teal),
     ];
     return Wrap(
@@ -128,7 +130,13 @@ class TrustBadges extends StatelessWidget {
               children: [
                 Icon(b.$1, size: 14, color: b.$3),
                 const SizedBox(width: 4),
-                Text(b.$2, style: TextStyle(fontSize: 12, color: b.$3)),
+                Flexible(
+                  child: Text(
+                    b.$2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: b.$3),
+                  ),
+                ),
               ],
             ),
           ),

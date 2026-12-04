@@ -53,7 +53,7 @@ enum Urgency {
 
 enum RequestStatus {
   open('Open – waiting for offers', Icons.hourglass_empty, Colors.blue),
-  matched('Helper assigned', Icons.handshake_outlined, Colors.indigo),
+  matched('Associate assigned', Icons.handshake_outlined, Colors.indigo),
   inProgress('In progress', Icons.autorenew, Colors.orange),
   completed('Completed', Icons.check_circle_outline, Colors.green),
   cancelled('Cancelled', Icons.cancel_outlined, Colors.grey);
@@ -379,7 +379,7 @@ class UserProfile {
   String phone;
   String city;
   String language;
-  bool isHelper;
+  bool appliedToJoin;
   List<String> helperCategoryIds;
   String helperBio;
 
@@ -389,7 +389,7 @@ class UserProfile {
     this.phone = '',
     this.city = '',
     this.language = 'English',
-    this.isHelper = false,
+    this.appliedToJoin = false,
     List<String>? helperCategoryIds,
     this.helperBio = '',
   }) : helperCategoryIds = helperCategoryIds ?? [];
@@ -403,7 +403,7 @@ class UserProfile {
     'phone': phone,
     'city': city,
     'language': language,
-    'isHelper': isHelper,
+    'appliedToJoin': appliedToJoin,
     'helperCategoryIds': helperCategoryIds,
     'helperBio': helperBio,
   };
@@ -414,7 +414,7 @@ class UserProfile {
     phone: j['phone'] ?? '',
     city: j['city'] ?? '',
     language: j['language'] ?? 'English',
-    isHelper: j['isHelper'] ?? false,
+    appliedToJoin: j['appliedToJoin'] ?? false,
     helperCategoryIds: List<String>.from(j['helperCategoryIds'] ?? const []),
     helperBio: j['helperBio'] ?? '',
   );

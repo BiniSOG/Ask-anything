@@ -26,13 +26,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     (
       Icons.account_balance_outlined,
       'We can go for you',
-      'Busy? Verified helpers can queue, submit and follow up at government '
+      'Busy? Verified associates can queue, submit and follow up at government '
           'offices and run errands on your behalf.',
     ),
     (
       Icons.verified_user_outlined,
       'Safe & trusted',
-      'ID-verified helpers, licensed professionals, ratings, private chat '
+      'Only our vetted associates and approved professionals help you – with ratings, private chat '
           'and payments held in escrow until the job is done.',
     ),
   ];

@@ -73,12 +73,6 @@ class ProfileScreen extends StatelessWidget {
                                     '${state.requests.length} requests · $completed done',
                                   ),
                                 ),
-                                if (user.isHelper)
-                                  const Chip(
-                                    visualDensity: VisualDensity.compact,
-                                    avatar: Icon(Icons.volunteer_activism, size: 16),
-                                    label: Text('Helper'),
-                                  ),
                               ],
                             ),
                           ],
@@ -103,11 +97,13 @@ class ProfileScreen extends StatelessWidget {
                 color: scheme.primaryContainer,
                 child: ListTile(
                   leading: const Icon(Icons.volunteer_activism),
-                  title: Text(user.isHelper ? 'Your helper profile' : 'Become a helper'),
+                  title: Text(
+                    user.appliedToJoin ? 'Application under review' : 'Work with Ask Anything',
+                  ),
                   subtitle: Text(
-                    user.isHelper
-                        ? 'Helping in ${user.helperCategoryIds.length} categories'
-                        : 'Earn money helping people with your skills',
+                    user.appliedToJoin
+                        ? 'Our team will contact you about the next steps'
+                        : 'Professionals can apply to join our associate team',
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => push(const BecomeHelperScreen()),
@@ -355,7 +351,7 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
     final u = context.read<AppState>().user!;
     _selected = {...u.helperCategoryIds};
     _bio = TextEditingController(text: u.helperBio);
-    _agree = u.isHelper;
+    _agree = u.appliedToJoin;
   }
 
   @override
@@ -367,7 +363,7 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Become a helper')),
+      appBar: AppBar(title: const Text('Apply to join our team')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -388,15 +384,17 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          '1. Choose what you can help with\n'
-                          '2. Verify your ID (and licence for professional services)\n'
-                          '3. Send offers on requests and get paid securely',
+                          'Help on Ask Anything is provided only by our associates and '
+                          'approved professionals.\n\n'
+                          '1. Tell us what you are qualified to help with\n'
+                          '2. Our team reviews your application, ID and licences\n'
+                          '3. If approved, we contact you to complete onboarding',
                         ),
                       ],
                     ),
                   ),
                 ),
-                const SectionHeader('I can help with'),
+                const SectionHeader('Areas of expertise'),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -416,7 +414,7 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
                   controller: _bio,
                   maxLines: 4,
                   decoration: const InputDecoration(
-                    labelText: 'About you & your experience',
+                    labelText: 'Qualifications & experience',
                     alignLabelWithHint: true,
                   ),
                 ),
@@ -428,14 +426,14 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.badge_outlined),
-                  label: const Text('Upload ID for verification'),
+                  label: const Text('Upload ID & certificates'),
                 ),
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
                   value: _agree,
                   onChanged: (v) => setState(() => _agree = v ?? false),
                   title: const Text(
-                    'I agree to the helper code of conduct: respect privacy, never ask for '
+                    'I agree to the associate code of conduct: respect privacy, never ask for '
                     'passwords/PINs, keep payments in the app, and refer emergencies to professionals.',
                   ),
                 ),
@@ -444,16 +442,18 @@ class _BecomeHelperScreenState extends State<BecomeHelperScreen> {
                   onPressed: _selected.isEmpty || !_agree
                       ? null
                       : () {
-                          context.read<AppState>().becomeHelper(
+                          context.read<AppState>().applyToJoin(
                             _selected.toList(),
                             _bio.text.trim(),
                           );
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Helper profile submitted for review')),
+                            const SnackBar(
+                              content: Text('Application submitted – our team will contact you'),
+                            ),
                           );
                         },
-                  child: const Text('Submit'),
+                  child: const Text('Submit application'),
                 ),
               ],
             ),

@@ -29,7 +29,7 @@ class AppShellState extends State<AppShell> {
     (Icons.home_outlined, Icons.home, 'Home'),
     (Icons.assignment_outlined, Icons.assignment, 'My requests'),
     (Icons.forum_outlined, Icons.forum, 'Community'),
-    (Icons.people_outline, Icons.people, 'Helpers'),
+    (Icons.people_outline, Icons.people, 'Our team'),
     (Icons.person_outline, Icons.person, 'Profile'),
   ];
 

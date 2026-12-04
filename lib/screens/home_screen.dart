@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Search help, services or helpers…',
+                              'Search help, services or associates…',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(color: scheme.outline),
@@ -143,7 +143,7 @@ class HomeScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'A verified helper can handle your government office '
+                                'A verified associate can handle your government office '
                                 'visit, paperwork and follow-ups for you.',
                                 style: TextStyle(color: scheme.onPrimary.withValues(alpha: 0.9)),
                               ),
@@ -298,7 +298,7 @@ class HomeScreen extends StatelessWidget {
               child: MaxWidth(
                 maxWidth: 1100,
                 child: SectionHeader(
-                  'Helpers online now',
+                  'Associates online now',
                   action: 'See all',
                   onAction: () => AppShell.of(context)?.goTo(3),
                 ),

@@ -5,8 +5,10 @@ import '../data/categories.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'ask_screen.dart';
 
-/// Free public Q&A: quick questions answered by the community and verified helpers.
+/// Public Q&A: anyone can ask; only Ask Anything associates and approved
+/// professionals answer.
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
 
@@ -40,7 +42,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                'Free quick answers from the community and verified helpers. '
+                'Ask a quick question for free – answers come only from our associates and '
+                'approved professionals. '
                 'For private or complex matters, post a request instead.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -242,14 +245,6 @@ class PostDetailScreen extends StatefulWidget {
 }
 
 class _PostDetailScreenState extends State<PostDetailScreen> {
-  final _answer = TextEditingController();
-
-  @override
-  void dispose() {
-    _answer.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     context.watch<AppState>();
@@ -308,7 +303,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                         const SizedBox(width: 6),
                                         const Icon(Icons.verified, size: 16, color: Colors.blue),
                                         const Text(
-                                          ' Verified helper',
+                                          ' Ask Anything associate',
                                           style: TextStyle(fontSize: 12, color: Colors.blue),
                                         ),
                                       ],
@@ -347,28 +342,28 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             child: MaxWidth(
               maxWidth: 720,
               child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _answer,
-                        minLines: 1,
-                        maxLines: 4,
-                        decoration: const InputDecoration(hintText: 'Write an answer…'),
+                padding: const EdgeInsets.all(12),
+                child: Card(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.verified_outlined),
+                    title: Text(
+                      p.answers.isEmpty
+                          ? 'An Ask Anything associate will answer soon'
+                          : 'Answers come only from our associates & approved professionals',
+                    ),
+                    subtitle: const Text('Need personal help with this?'),
+                    trailing: FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              AskScreen(initialCategoryId: p.categoryId, initialTitle: p.question),
+                        ),
                       ),
+                      child: const Text('Ask privately'),
                     ),
-                    const SizedBox(width: 8),
-                    IconButton.filled(
-                      onPressed: () {
-                        final t = _answer.text.trim();
-                        if (t.isEmpty) return;
-                        context.read<AppState>().answerCommunity(p, t);
-                        _answer.clear();
-                      },
-                      icon: const Icon(Icons.send),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
