@@ -7,6 +7,9 @@ import '../screens/helper_profile_screen.dart';
 import '../state/app_state.dart';
 
 /// Constrains content width on large screens (web / tablets).
+///
+/// Only limits width: its height always follows the child (`heightFactor: 1`),
+/// so it is safe in slots with loose height such as `bottomNavigationBar`.
 class MaxWidth extends StatelessWidget {
   final Widget child;
   final double maxWidth;
@@ -15,9 +18,11 @@ class MaxWidth extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.topCenter,
+    heightFactor: 1,
     child: ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth),
-      child: child,
+      // Fill the available width so content stays left-aligned.
+      child: SizedBox(width: double.infinity, child: child),
     ),
   );
 }
