@@ -27,6 +27,20 @@ class MaxWidth extends StatelessWidget {
   );
 }
 
+/// The Ask Anything logo (same artwork as the launcher icon).
+class AppLogo extends StatelessWidget {
+  final double size;
+  const AppLogo({super.key, this.size = 88});
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/icon/app_logo.png',
+    width: size,
+    height: size,
+    semanticLabel: 'Ask Anything logo',
+  );
+}
+
 class SectionHeader extends StatelessWidget {
   final String title;
   final String? action;

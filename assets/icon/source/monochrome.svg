@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/>
+  <path d="M 438 410 A 76 76 0 1 1 548 478 C 522 492 512 508 512 540 V 556" fill="none" stroke="#000000" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="636" r="34" fill="#000000"/>
+  </mask></defs>
+<g>
+<g mask="url(#m)">  
+  <path d="M 312 250 H 712 A 112 112 0 0 1 824 362 V 602 A 112 112 0 0 1 712 714 H 470 L 330 818 L 352 714 H 312 A 112 112 0 0 1 200 602 V 362 A 112 112 0 0 1 312 250 Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M 790 168 L 808 222 L 862 240 L 808 258 L 790 312 L 772 258 L 718 240 L 772 222 Z" fill="#FFFFFF"/>
+</g></svg>

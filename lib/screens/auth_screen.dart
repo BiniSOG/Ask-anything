@@ -61,16 +61,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 24),
-                  Center(
-                    child: Container(
-                      padding: const EdgeInsets.all(18),
-                      decoration: BoxDecoration(
-                        color: scheme.primary,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Icon(Icons.question_answer, size: 44, color: scheme.onPrimary),
-                    ),
-                  ),
+                  const Center(child: AppLogo(size: 88)),
                   const SizedBox(height: 20),
                   Text(
                     'Ask Anything',

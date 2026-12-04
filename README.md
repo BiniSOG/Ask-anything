@@ -93,5 +93,19 @@ The app runs fully offline on demo data, so you can try every flow right away. B
    text is placeholder), check the emergency numbers for each country you launch in, and set up
    an internal process (or admin app) for vetting and onboarding associates and approved
    professionals: ID, background checks and professional licences.
-9. **Branding.** Replace the default Flutter launcher icons and splash screens (for example with
-   `flutter_launcher_icons`), and change the bundle ID `com.askanything.ask_anything` if needed.
+9. **Branding.** Add a branded splash screen if you want one, and change the bundle ID
+   `com.askanything.ask_anything` if needed.
+
+## App icon
+
+The icon is a white speech bubble with a question mark on the brand indigo→violet gradient.
+Sources are in `assets/icon/source/*.svg`; the PNGs next to them are rendered from those.
+After changing them, regenerate every platform's icons with:
+
+```bash
+dart run flutter_launcher_icons
+```
+
+This creates the Android adaptive icon (with an Android 13+ themed/monochrome layer), the iOS
+app icon set (alpha removed, as the App Store requires), and the web favicon and PWA icons.
+The same artwork appears in the app as `AppLogo` (`lib/widgets/common.dart`).

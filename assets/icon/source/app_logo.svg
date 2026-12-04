@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect width="1024" height="1024" rx="224" fill="url(#g)"/>  <!-- speech bubble with tail -->
+  <path d="M 312 250 H 712 A 112 112 0 0 1 824 362 V 602 A 112 112 0 0 1 712 714 H 470 L 330 818 L 352 714 H 312 A 112 112 0 0 1 200 602 V 362 A 112 112 0 0 1 312 250 Z" fill="#FFFFFF"/>
+  <!-- question mark -->
+  <path d="M 438 410 A 76 76 0 1 1 548 478 C 522 492 512 508 512 540 V 556" fill="none" stroke="url(#g)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="636" r="34" fill="url(#g)"/>
+  <!-- spark accent -->
+  <path d="M 790 168 L 808 222 L 862 240 L 808 258 L 790 312 L 772 258 L 718 240 L 772 222 Z" fill="#FBBF24"/>
+</svg>
