@@ -1,7 +1,7 @@
 name: ask_anything
 description: "Ask Anything – a platform where adults can ask for any kind of help: advice, tech support, emotional support, office tasks, government errands and more."
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.1.0+4
 
 environment:
   sdk: ^3.14.0

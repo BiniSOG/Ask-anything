@@ -24,6 +24,38 @@ class _HelpersScreenState extends State<HelpersScreen> {
   _Sort _sort = _Sort.rating;
   String _query = '';
 
+  Future<void> _pickCategory() async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        maxChildSize: 0.9,
+        builder: (_, controller) => ListView(
+          controller: controller,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.apps),
+              title: const Text('All categories'),
+              trailing: _categoryId == null ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.pop(context, ''),
+            ),
+            for (final c in kCategories)
+              ListTile(
+                leading: Icon(c.icon, color: c.color),
+                title: Text(c.name),
+                trailing: _categoryId == c.id ? const Icon(Icons.check) : null,
+                onTap: () => Navigator.pop(context, c.id),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) setState(() => _categoryId = picked.isEmpty ? null : picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final favs = context.watch<AppState>().favouriteHelperIds;
@@ -51,7 +83,7 @@ class _HelpersScreenState extends State<HelpersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Our associates & professionals'),
+        title: const Text('Our team'),
         actions: [
           PopupMenuButton<_Sort>(
             tooltip: 'Sort',
@@ -70,7 +102,7 @@ class _HelpersScreenState extends State<HelpersScreen> {
         children: [
           MaxWidth(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
               child: TextField(
                 onChanged: (v) => setState(() => _query = v),
                 decoration: const InputDecoration(
@@ -81,46 +113,44 @@ class _HelpersScreenState extends State<HelpersScreen> {
             ),
           ),
           SizedBox(
-            height: 48,
+            height: 44,
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
                 FilterChip(
-                  label: const Text('Online now'),
+                  avatar: Icon(
+                    Icons.category_outlined,
+                    size: 18,
+                    color: _categoryId == null ? null : categoryById(_categoryId!).color,
+                  ),
+                  label: Text(_categoryId == null ? 'Category' : categoryById(_categoryId!).name),
+                  selected: _categoryId != null,
+                  showCheckmark: false,
+                  onSelected: (_) => _pickCategory(),
+                ),
+                const SizedBox(width: 8),
+                FilterChip(
+                  label: const Text('Online'),
                   selected: _onlineOnly,
                   onSelected: (v) => setState(() => _onlineOnly = v),
                 ),
                 const SizedBox(width: 8),
                 FilterChip(
-                  label: const Text('Licensed pros'),
+                  label: const Text('Professionals'),
                   selected: _licensedOnly,
                   onSelected: (v) => setState(() => _licensedOnly = v),
                 ),
                 const SizedBox(width: 8),
                 FilterChip(
-                  avatar: const Icon(Icons.favorite_border, size: 18),
                   label: const Text('Saved'),
                   selected: _favouritesOnly,
                   onSelected: (v) => setState(() => _favouritesOnly = v),
                 ),
-                const SizedBox(width: 8),
-                DropdownButtonHideUnderline(
-                  child: DropdownButton<String?>(
-                    value: _categoryId,
-                    hint: const Text('All categories'),
-                    borderRadius: BorderRadius.circular(12),
-                    items: [
-                      const DropdownMenuItem(value: null, child: Text('All categories')),
-                      for (final c in kCategories)
-                        DropdownMenuItem(value: c.id, child: Text(c.name)),
-                    ],
-                    onChanged: (v) => setState(() => _categoryId = v),
-                  ),
-                ),
               ],
             ),
           ),
+          const SizedBox(height: 4),
           Expanded(
             child: helpers.isEmpty
                 ? const EmptyState(
@@ -146,17 +176,17 @@ class _HelperGrid extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     if (width < 900) {
       return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         itemCount: helpers.length,
         separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemBuilder: (_, i) => MaxWidth(child: HelperCard(helpers[i])),
       );
     }
     return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 520,
-        mainAxisExtent: 170,
+        mainAxisExtent: 104,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
       ),

@@ -52,7 +52,7 @@ enum Urgency {
 }
 
 enum RequestStatus {
-  open('Open – waiting for offers', Icons.hourglass_empty, Colors.blue),
+  open('Waiting for offers', Icons.hourglass_empty, Colors.blue),
   matched('Associate assigned', Icons.handshake_outlined, Colors.indigo),
   inProgress('In progress', Icons.autorenew, Colors.orange),
   completed('Completed', Icons.check_circle_outline, Colors.green),

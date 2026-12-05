@@ -34,7 +34,7 @@ void main() {
     await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
 
-    expect(find.text('What do you need help with?'), findsOneWidget);
+    expect(find.text('How can we help today?'), findsOneWidget);
     expect(find.text('Tech Support'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Government Errands'),

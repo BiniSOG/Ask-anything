@@ -25,35 +25,59 @@ class _CommunityScreenState extends State<CommunityScreen> {
     final posts = state.community.where((p) => _filter == null || p.categoryId == _filter).toList();
     final usedCats = {for (final p in state.community) p.categoryId}.toList();
 
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Community'),
-        actions: [
-          TextButton.icon(
-            onPressed: () => _askSheet(context),
-            icon: const Icon(Icons.add),
-            label: const Text('Ask publicly'),
-          ),
-        ],
-      ),
-      body: Column(
+      appBar: AppBar(title: const Text('Community')),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
+          // Compose prompt: replaces the old header action + paragraph.
           MaxWidth(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                'Ask a quick question for free – answers come only from our associates and '
-                'approved professionals. '
-                'For private or complex matters, post a request instead.',
-                style: Theme.of(context).textTheme.bodySmall,
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => _askSheet(context),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          backgroundColor: scheme.primaryContainer,
+                          child: Icon(Icons.edit_outlined, color: scheme.onPrimaryContainer),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Ask the community',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                'Free · answered by our associates',
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: scheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
           SizedBox(
-            height: 52,
+            height: 56,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               children: [
                 ChoiceChip(
                   label: const Text('All'),
@@ -71,20 +95,19 @@ class _CommunityScreenState extends State<CommunityScreen> {
               ],
             ),
           ),
-          Expanded(
-            child: posts.isEmpty
-                ? const EmptyState(
-                    icon: Icons.forum_outlined,
-                    title: 'No questions yet',
-                    message: 'Be the first to ask in this category.',
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-                    itemCount: posts.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (_, i) => MaxWidth(child: _PostCard(post: posts[i])),
-                  ),
-          ),
+          if (posts.isEmpty)
+            const EmptyState(
+              icon: Icons.forum_outlined,
+              title: 'No questions yet',
+              message: 'Be the first to ask in this category.',
+            ),
+          for (final post in posts)
+            MaxWidth(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: _PostCard(post: post),
+              ),
+            ),
         ],
       ),
     );
@@ -200,7 +223,7 @@ class _PostCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   const Icon(Icons.chat_bubble_outline, size: 18),
                   const SizedBox(width: 4),
-                  Text('${post.answers.length} answers'),
+                  Text(plural(post.answers.length, 'answer')),
                 ],
               ),
             ],
@@ -280,7 +303,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       _UpvoteButton(post: p),
                       const Divider(height: 32),
                       Text(
-                        '${p.answers.length} answers',
+                        plural(p.answers.length, 'answer'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),

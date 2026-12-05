@@ -37,21 +37,31 @@ class HelperProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: MaxWidth(
-            maxWidth: 720,
-            child: FilledButton.icon(
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => AskScreen(directHelperId: h.id))),
-              icon: const Icon(Icons.send),
-              label: Text(
-                'Request ${h.name.split(' ').first} · from \$${h.hourlyRate.toStringAsFixed(0)}/hr',
+      bottomNavigationBar: BottomActionBar(
+        child: Row(
+          children: [
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '\$${h.hourlyRate.toStringAsFixed(0)}/hr',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+                Text('starting price', style: Theme.of(context).textTheme.labelSmall),
+              ],
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => AskScreen(directHelperId: h.id))),
+                icon: const Icon(Icons.send),
+                label: Text('Request ${h.name.split(' ').first}'),
               ),
             ),
-          ),
+          ],
         ),
       ),
       body: ListView(

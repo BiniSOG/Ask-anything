@@ -70,7 +70,7 @@ class ProfileScreen extends StatelessWidget {
                                 Chip(
                                   visualDensity: VisualDensity.compact,
                                   label: Text(
-                                    '${state.requests.length} requests · $completed done',
+                                    '${plural(state.requests.length, 'request')} · $completed done',
                                   ),
                                 ),
                               ],
@@ -96,7 +96,8 @@ class ProfileScreen extends StatelessWidget {
               child: Card(
                 color: scheme.primaryContainer,
                 child: ListTile(
-                  leading: const Icon(Icons.volunteer_activism),
+                  leading: Icon(Icons.volunteer_activism, color: scheme.onPrimaryContainer),
+                  textColor: scheme.onPrimaryContainer,
                   title: Text(
                     user.appliedToJoin ? 'Application under review' : 'Work with Ask Anything',
                   ),
@@ -105,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                         ? 'Our team will contact you about the next steps'
                         : 'Professionals can apply to join our associate team',
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: Icon(Icons.chevron_right, color: scheme.onPrimaryContainer),
                   onTap: () => push(const BecomeHelperScreen()),
                 ),
               ),
@@ -116,7 +117,16 @@ class ProfileScreen extends StatelessWidget {
               Icons.account_balance_wallet_outlined,
               'Wallet & payments',
               () => push(const WalletScreen()),
-              trailing: Text(money(state.walletBalance)),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    money(state.walletBalance),
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
             ),
             _tile(
               Icons.notifications_outlined,
@@ -129,18 +139,21 @@ class ProfileScreen extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.dark_mode_outlined),
               title: const Text('Appearance'),
-              trailing: SegmentedButton<ThemeMode>(
-                showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode, size: 18)),
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    icon: Icon(Icons.brightness_auto, size: 18),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 10, bottom: 6),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<ThemeMode>(
+                    showSelectedIcon: false,
+                    segments: const [
+                      ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                      ButtonSegment(value: ThemeMode.system, label: Text('Auto')),
+                      ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                    ],
+                    selected: {state.themeMode},
+                    onSelectionChanged: (s) => state.setThemeMode(s.first),
                   ),
-                  ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode, size: 18)),
-                ],
-                selected: {state.themeMode},
-                onSelectionChanged: (s) => state.setThemeMode(s.first),
+                ),
               ),
             ),
             ListTile(

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../data/categories.dart';
 import '../models/models.dart';
+import '../screens/category_screen.dart';
 import '../screens/helper_profile_screen.dart';
 import '../state/app_state.dart';
 
@@ -49,7 +50,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 20, 8, 8),
+    padding: const EdgeInsets.fromLTRB(16, 28, 8, 10),
     child: Row(
       children: [
         Expanded(
@@ -164,6 +165,8 @@ class TrustBadges extends StatelessWidget {
   }
 }
 
+/// Compact associate row: name + trust mark + price, headline, rating & reply time.
+/// The full set of badges lives on the profile screen.
 class HelperCard extends StatelessWidget {
   final Helper helper;
   const HelperCard(this.helper, {super.key});
@@ -171,6 +174,8 @@ class HelperCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fav = context.watch<AppState>().favouriteHelperIds.contains(helper.id);
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -178,11 +183,10 @@ class HelperCard extends StatelessWidget {
             Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => HelperProfileScreen(helperId: helper.id))),
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              HelperAvatar(helper, radius: 28),
+              HelperAvatar(helper, radius: 26),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -190,13 +194,20 @@ class HelperCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(
+                        Flexible(
                           child: Text(
                             helper.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                           ),
                         ),
-                        if (fav) const Icon(Icons.favorite, size: 18, color: Colors.pink),
+                        const SizedBox(width: 4),
+                        TrustMark(helper),
+                        if (fav) ...[
+                          const SizedBox(width: 4),
+                          const Icon(Icons.favorite, size: 15, color: Colors.pink),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 2),
@@ -204,29 +215,46 @@ class HelperCard extends StatelessWidget {
                       helper.headline,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),
                     const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        RatingLabel(helper.rating, helper.reviewCount),
-                        Text(
-                          '\$${helper.hourlyRate.toStringAsFixed(0)}/hr',
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        Text(
-                          'Replies ${helper.responseTime}',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
+                    // One line that truncates instead of overflowing on narrow screens.
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          const WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Icon(Icons.star_rounded, size: 16, color: Colors.amber),
+                          ),
+                          TextSpan(
+                            text: ' ${helper.rating.toStringAsFixed(1)}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: theme.colorScheme.onSurface,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' (${helper.reviewCount})  ·  Replies ${helper.responseTime}',
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),
-                    const SizedBox(height: 8),
-                    TrustBadges(helper),
                   ],
                 ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    '\$${helper.hourlyRate.toStringAsFixed(0)}',
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                  ),
+                  Text('per hour', style: theme.textTheme.labelSmall?.copyWith(color: muted)),
+                ],
               ),
             ],
           ),
@@ -236,43 +264,125 @@ class HelperCard extends StatelessWidget {
   }
 }
 
+/// Small icon next to a name: associate (blue check) or approved professional.
+class TrustMark extends StatelessWidget {
+  final Helper helper;
+  const TrustMark(this.helper, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: helper.licensedProfessional ? 'Approved professional' : 'Ask Anything associate',
+    child: Icon(
+      helper.licensedProfessional ? Icons.workspace_premium : Icons.verified,
+      size: 17,
+      color: helper.licensedProfessional ? Colors.purple : Colors.blue,
+    ),
+  );
+}
+
+/// Sticky action area for the bottom of detail screens and forms:
+/// separated from content by a hairline, padded, and safe-area aware.
+class BottomActionBar extends StatelessWidget {
+  final Widget child;
+  const BottomActionBar({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).brightness == Brightness.light
+            ? Colors.white
+            : scheme.surfaceContainer,
+        border: Border(top: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6))),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: MaxWidth(maxWidth: 720, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// "1 offer", "3 offers".
+String plural(int n, String one, [String? many]) => '$n ${n == 1 ? one : (many ?? '${one}s')}';
+
+/// Category shortcut: a soft-coloured icon tile with a label underneath.
 class CategoryTile extends StatelessWidget {
   final HelpCategory category;
   final VoidCallback onTap;
   const CategoryTile({super.key, required this.category, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: category.color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(category.icon, color: category.color, size: 28),
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(16),
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 4),
+      child: Column(
+        children: [
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              color: category.color.withValues(alpha: 0.13),
+              borderRadius: BorderRadius.circular(16),
             ),
-            const SizedBox(height: 8),
-            Flexible(
-              child: Text(
-                category.name,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-              ),
+            child: Icon(category.icon, color: category.color, size: 26),
+          ),
+          const SizedBox(height: 8),
+          Flexible(
+            child: Text(
+              category.name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12, height: 1.2),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
+  );
+}
+
+/// Non-scrolling grid of [CategoryTile]s; 4 columns on phones, more on wide screens.
+class CategoryGrid extends StatelessWidget {
+  final List<HelpCategory> categories;
+  const CategoryGrid({super.key, required this.categories});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final w = constraints.maxWidth;
+      final columns = w >= 900
+          ? 8
+          : w >= 600
+          ? 6
+          : 4;
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          mainAxisSpacing: 6,
+          crossAxisSpacing: 4,
+          // Room for the icon plus two lines of label, scaled with text size.
+          mainAxisExtent: 72 + 34 * MediaQuery.textScalerOf(context).scale(1),
+        ),
+        itemCount: categories.length,
+        itemBuilder: (context, i) => CategoryTile(
+          category: categories[i],
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => CategoryScreen(categoryId: categories[i].id))),
+        ),
+      );
+    },
   );
 }
 

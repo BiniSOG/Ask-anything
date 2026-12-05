@@ -146,6 +146,13 @@ class _AskScreenState extends State<AskScreen> {
     final direct = helperById(widget.directHelperId);
     return Scaffold(
       appBar: AppBar(title: Text(direct == null ? 'Ask for help' : 'Ask ${direct.name}')),
+      bottomNavigationBar: BottomActionBar(
+        child: FilledButton.icon(
+          onPressed: _submitting ? null : _submit,
+          icon: const Icon(Icons.send),
+          label: Text(direct == null ? 'Post request' : 'Send to ${direct.name.split(' ').first}'),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -162,7 +169,7 @@ class _AskScreenState extends State<AskScreen> {
                     DropdownButtonFormField<String>(
                       initialValue: _categoryId,
                       isExpanded: true,
-                      decoration: const InputDecoration(prefixIcon: Icon(Icons.category_outlined)),
+                      decoration: const InputDecoration(),
                       items: [
                         for (final cat in kCategories)
                           DropdownMenuItem(
@@ -339,12 +346,6 @@ class _AskScreenState extends State<AskScreen> {
                         ),
                       ),
                     const SizedBox(height: 20),
-                    FilledButton.icon(
-                      onPressed: _submitting ? null : _submit,
-                      icon: const Icon(Icons.send),
-                      label: Text(direct == null ? 'Post request' : 'Send to ${direct.name}'),
-                    ),
-                    const SizedBox(height: 8),
                     Text(
                       'Posting is free. You only pay when you accept an offer, and payment is '
                       'held in escrow until you confirm the job is done.',

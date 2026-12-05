@@ -24,13 +24,15 @@ class CategoryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(c.name)),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: ask,
-        icon: const Icon(Icons.add_comment_outlined),
-        label: const Text('Ask now'),
+      bottomNavigationBar: BottomActionBar(
+        child: FilledButton.icon(
+          onPressed: ask,
+          icon: const Icon(Icons.add_comment_outlined),
+          label: const Text('Ask now'),
+        ),
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 100),
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
           MaxWidth(
             child: Padding(
@@ -115,4 +117,18 @@ class CategoryScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Every help category in one grid.
+class AllCategoriesScreen extends StatelessWidget {
+  const AllCategoriesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('All categories')),
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+      children: [const MaxWidth(child: CategoryGrid(categories: kCategories))],
+    ),
+  );
 }

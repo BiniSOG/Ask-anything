@@ -67,7 +67,7 @@ class _RequestList extends StatelessWidget {
   Widget build(BuildContext context) {
     if (requests.isEmpty) return empty;
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       itemCount: requests.length,
       separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (_, i) {
@@ -111,7 +111,7 @@ class _RequestList extends StatelessWidget {
                                   label: Text(
                                     r.offers.isEmpty
                                         ? 'Finding associates…'
-                                        : '${r.offers.length} offers',
+                                        : plural(r.offers.length, 'offer'),
                                   ),
                                 ),
                               if (helper != null)

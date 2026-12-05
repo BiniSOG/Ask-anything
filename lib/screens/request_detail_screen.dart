@@ -56,34 +56,29 @@ class RequestDetailScreen extends StatelessWidget {
       ),
       bottomNavigationBar: helper == null
           ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: MaxWidth(
-                  maxWidth: 720,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: () => Navigator.of(context)
+          : BottomActionBar(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () =>
+                          Navigator.of(context)
                               .push(MaterialPageRoute(builder: (_) => ChatScreen(requestId: r.id))),
-                          icon: const Icon(Icons.chat_bubble_outline),
-                          label: Text('Chat with ${helper.name.split(' ').first}'),
-                        ),
-                      ),
-                      if (r.mode == HelpMode.voice || r.mode == HelpMode.video) ...[
-                        const SizedBox(width: 10),
-                        IconButton.filledTonal(
-                          iconSize: 26,
-                          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Starting ${r.mode.label.toLowerCase()}…')),
-                          ),
-                          icon: Icon(r.mode.icon),
-                        ),
-                      ],
-                    ],
+                      icon: const Icon(Icons.chat_bubble_outline),
+                      label: Text('Chat with ${helper.name.split(' ').first}'),
+                    ),
                   ),
-                ),
+                  if (r.mode == HelpMode.voice || r.mode == HelpMode.video) ...[
+                    const SizedBox(width: 10),
+                    IconButton.filledTonal(
+                      iconSize: 26,
+                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Starting ${r.mode.label.toLowerCase()}…')),
+                      ),
+                      icon: Icon(r.mode.icon),
+                    ),
+                  ],
+                ],
               ),
             ),
       body: ListView(

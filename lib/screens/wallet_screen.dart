@@ -22,7 +22,6 @@ class WalletScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
-    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Wallet')),
       body: ListView(
@@ -36,7 +35,7 @@ class WalletScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [scheme.primary, AppTheme.accent]),
+                    gradient: const LinearGradient(colors: [AppTheme.seed, AppTheme.accent]),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
@@ -44,13 +43,13 @@ class WalletScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Available balance',
-                        style: TextStyle(color: scheme.onPrimary.withValues(alpha: 0.85)),
+                        style: TextStyle(color: Colors.white.withValues(alpha: 0.85)),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         money(state.walletBalance),
-                        style: TextStyle(
-                          color: scheme.onPrimary,
+                        style: const TextStyle(
+                          color: Colors.white,
                           fontSize: 36,
                           fontWeight: FontWeight.w800,
                         ),
@@ -58,11 +57,11 @@ class WalletScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.lock_outline, size: 16, color: scheme.onPrimary),
+                          const Icon(Icons.lock_outline, size: 16, color: Colors.white),
                           const SizedBox(width: 6),
                           Text(
                             '${money(state.escrowHeld)} held in escrow',
-                            style: TextStyle(color: scheme.onPrimary),
+                            style: const TextStyle(color: Colors.white),
                           ),
                         ],
                       ),
